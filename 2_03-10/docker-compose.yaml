@@ -2,7 +2,7 @@ services:
   backend:
     image: michalbaranskidev/example-backend
     environment:
-      - REQUEST_ORIGIN=http://localhost:8080
+      - REQUEST_ORIGIN=http://localhost:8000
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - POSTGRES_HOST=postgres
@@ -13,7 +13,7 @@ services:
   frontend:
     image: michalbaranskidev/example-frontend
     environment:
-      - REACT_APP_BACKEND_URL=http://localhost:8080
+      - REACT_APP_BACKEND_URL=http://localhost:8000
 
   redis:
     image: redis:7
@@ -30,6 +30,6 @@ services:
   nginx:
     image: nginx:alpine
     ports:
-      - 8080:80
+      - 8000:80
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
